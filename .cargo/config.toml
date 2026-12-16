@@ -1,0 +1,5 @@
+# Link the C runtime into the programs instead of loading VCRUNTIME140.dll.
+# Without this the app only starts on PCs that happen to have the Visual C++
+# redistributable installed, which is not something to rely on when sharing it.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

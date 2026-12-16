@@ -1,0 +1,64 @@
+[package]
+name = "meetrec"
+version = "1.1.0"
+edition = "2024"
+description = "Google Meet recorder for Windows: window/screen video + system audio + microphone, hardware encoded to MP4"
+
+[lib]
+name = "meetrec"
+path = "src/lib.rs"
+
+# Command line recorder.
+[[bin]]
+name = "meetrec"
+path = "src/main.rs"
+
+# Desktop app.
+[[bin]]
+name = "meetrec-gui"
+path = "src/gui.rs"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+ctrlc = "3"
+eframe = { version = "0.37.0", default-features = false, features = ["glow", "default_fonts", "accesskit"] }
+nnnoiseless = { version = "0.5.2", default-features = false }
+rfd = { version = "0.18.0", default-features = false }
+wasapi = "0.28.0"
+windows-capture = "2.0.1"
+
+[dependencies.windows]
+version = "0.62.2"
+features = [
+    "Foundation",
+    "Graphics",
+    "Graphics_Capture",
+    "Graphics_DirectX",
+    "Graphics_DirectX_Direct3D11",
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_System_WinRT_Direct3D11",
+    "Win32_Graphics_Direct3D",
+    "Win32_Graphics_Direct3D11",
+    "Win32_Graphics_Dwm",
+    "Win32_Graphics_Dxgi",
+    "Win32_Graphics_Dxgi_Common",
+    "Win32_Media",
+    "Win32_Media_MediaFoundation",
+    "Win32_System_Com",
+    "Win32_System_Performance",
+    "Win32_System_Power",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_UI_HiDpi",
+    "Win32_UI_WindowsAndMessaging",
+]
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+
+[build-dependencies]
+winresource = "0.1.34"

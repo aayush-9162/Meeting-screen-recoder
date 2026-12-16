@@ -1,0 +1,33 @@
+# Build output (several GB; rebuilt by `cargo build`)
+/target/
+
+# Installer and portable zip, built by installer\build.ps1.
+# Publish these through GitHub Releases, not in the repository.
+/dist/
+
+# Recordings and audio test files
+*.mp4
+*.m4a
+*.mkv
+*.wav
+
+# Rust leftovers
+**/*.rs.bk
+*.pdb
+
+# Editors and tools
+.vscode/
+.idea/
+.vs/
+.claude/
+*.swp
+*~
+
+# Windows
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Local environment and secrets
+.env
+.env.*

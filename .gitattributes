@@ -1,0 +1,11 @@
+# Store text with LF in the repository, whatever the editor wrote.
+* text=auto
+
+# Windows-only files that should always be checked out with CRLF.
+*.ps1 text eol=crlf
+*.iss text eol=crlf
+installer/ReadMe.txt text eol=crlf
+
+# Never treat these as text.
+*.ico binary
+*.png binary
